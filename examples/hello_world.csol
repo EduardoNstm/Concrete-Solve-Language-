@@ -1,0 +1,29 @@
+# ConcreteSolve "Hello World" — Coffee & Bricks Site Simulator
+construction hello_construction {
+    wall coffee_cups = 1 + 2 * 1;
+    wall bricks = (4 + 1) * 2;
+    wall errors = 0 + 0;
+    wall score = 100;
+
+    report "Hello World! Welcome to ConcreteSolve!";
+
+    meeting (coffee_cups > 0) {
+        check (coffee_cups == 2) {
+            report "Coffee break jackpot! (+50 score)";
+            rework score = score + 50;
+        } improvise {
+            check (bricks < 8) {
+                report "404: Running low on bricks!";
+            } improvise {
+                report bricks;
+            }
+        }
+        rework bricks = bricks - 2;
+        rework errors = errors + 1;
+        rework coffee_cups = coffee_cups - 1;
+    }
+
+    report "Final site score:";
+    report score;
+}
+

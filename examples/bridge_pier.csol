@@ -1,0 +1,17 @@
+# Bridge pier structural material simulation
+construction bridge_pier {
+    wall spans = 4;
+    wall beams_per_span = 2 + 1 * 3;
+    wall total_beams = spans * beams_per_span;
+    wall reserve = total_beams + 0;
+
+    meeting (reserve > 0) {
+        check (reserve == 10) {
+            report 999;
+        } improvise {
+            report reserve;
+        }
+        rework reserve = reserve - 5;
+    }
+}
+

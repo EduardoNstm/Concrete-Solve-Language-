@@ -1,0 +1,16 @@
+# Live demo: Concrete slab pouring simulation
+construction slab_pour {
+    wall trucks = 3;
+    wall batch_size = 2 + 2 * 2;
+    wall concrete = trucks * batch_size + 0;
+
+    meeting (concrete > 0) {
+        check (concrete < 10) {
+            report 111;
+        } improvise {
+            report concrete;
+        }
+        rework concrete = concrete - 6;
+    }
+}
+
