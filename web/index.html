@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConcreteSolve — Online WebAssembly Compiler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <span class="badge">Minilang Toolchain • Online WebAssembly Compiler</span>
+        <h1>ConcreteSolve (<code>.csol</code>) Online Playground</h1>
+        <p class="subtitle">
+          Write or test ConcreteSolve blueprints live: compiles in Python to AST, Trace, C11, Python 3 &amp; <code>.wasm</code>, then executes natively in your browser via <code>env.report(i32)</code>.
+        </p>
+      </div>
+      <div class="actions">
+        <label class="opt-toggle" title="Toggle AST Constant Folding & Identity Simplification">
+          <input id="opt-toggle" type="checkbox" checked />
+          <span>Optimize AST</span>
+        </label>
+        <button id="rerun-btn" class="btn-secondary" type="button">Re-run WASM</button>
+        <button id="compile-btn" class="btn-primary" type="button">Compile &amp; Run</button>
+        <span id="status-pill" class="status-pill">Loading...</span>
+      </div>
+    </header>
+
+    <section id="error-banner" class="error-banner hidden" role="alert">
+      <div class="error-head">
+        <span id="error-type" class="error-badge">Error</span>
+        <span id="error-location" class="error-loc"></span>
+      </div>
+      <p id="error-message" class="error-msg"></p>
+    </section>
+
+    <section class="metrics-grid">
+      <article class="card">
+        <span class="metric-label">Report Outputs (<code>env.report</code>)</span>
+        <strong id="output-summary" class="metric-value">—</strong>
+      </article>
+      <article class="card">
+        <span class="metric-label">Returned Exit State (<code>i32</code>)</span>
+        <strong id="return-value" class="metric-value">—</strong>
+      </article>
+      <article class="card">
+        <span class="metric-label">WASM Binary Size</span>
+        <strong id="binary-size" class="metric-value">—</strong>
+      </article>
+      <article class="card">
+        <span class="metric-label">AST Optimizations</span>
+        <strong id="opt-summary" class="metric-value">—</strong>
+      </article>
+    </section>
+
+    <section class="console-card">
+      <div class="section-header">
+        <h2>Live Browser Console Output</h2>
+        <span id="exec-time" class="meta"></span>
+      </div>
+      <ol id="report-log" class="report-log"></ol>
+    </section>
+
+    <section class="code-grid">
+      <article class="code-card">
+        <div class="section-header wrap-header">
+          <h2>Source Editor (<code>.csol</code>)</h2>
+          <div class="preset-bar">
+            <button type="button" class="preset-btn" data-preset="bridge_pier">Bridge Pier</button>
+            <button type="button" class="preset-btn" data-preset="live_demo">Live Demo</button>
+            <button type="button" class="preset-btn" data-preset="custom">New Blueprint</button>
+          </div>
+        </div>
+        <textarea id="source-editor" spellcheck="false" aria-label="ConcreteSolve Source Editor">Loading bridge_pier.csol...</textarea>
+        <div class="editor-footer">
+          <span class="meta">Tip: press <code>Tab</code> to indent • <code>Ctrl + Enter</code> to Compile &amp; Run</span>
+        </div>
+      </article>
+
+      <article class="code-card">
+        <div class="section-header wrap-header">
+          <h2>Toolchain Inspector</h2>
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="wat">WAT</button>
+            <button type="button" class="tab-btn" data-tab="trace">Trace</button>
+            <button type="button" class="tab-btn" data-tab="optDiff">Opt Diff</button>
+            <button type="button" class="tab-btn" data-tab="cCode">C11</button>
+            <button type="button" class="tab-btn" data-tab="pyCode">Python 3</button>
+            <button type="button" class="tab-btn" data-tab="ast">OOP AST</button>
+          </div>
+        </div>
+        <pre id="inspector-view">Loading bridge_pier.wat...</pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
